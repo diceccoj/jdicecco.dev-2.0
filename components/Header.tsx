@@ -1,0 +1,90 @@
+"use client";
+import { screenWidthCategories } from '@/data/client';
+import { useEffect, useRef, useState } from 'react'
+import { Button } from './ClientComponents';
+import { GiHamburgerMenu } from 'react-icons/gi';
+
+
+const HeaderCategories = () => (
+  <>
+      <p className=" text-center cursor-pointer text-bubble-purple">Work</p>
+      <p className=" text-center cursor-pointer text-bubble-blue">Websites</p>
+      <p className=" text-center cursor-pointer text-bubble-teal">Accomplishments</p>
+      <p className=" text-center cursor-pointer text-bubble-pink">Data Analysis</p>
+      <p className=" text-center cursor-pointer text-bubble-indigo">Games</p>
+  </>
+)
+
+const Header = () => {
+
+  const [hamburgerToggled, setHamburgerToggled] = useState(false);
+  const hamburgerMenu = useRef<HTMLDivElement>(null);  // the actual menu that appears when clicking the hamburger menu
+
+  const [headerMenu, setHeaderMenu] = useState<'spread-out' | 'collapsable' | null>(null);
+
+  // large computer screens will see all the categories horizontally, mobile will have a header menu
+  useEffect(() => {
+    const onWindowResize = () => {
+      if (window && window.innerWidth > 0) {
+        if (window.innerWidth > screenWidthCategories.md) {
+          setHeaderMenu('spread-out')
+        } else {
+          setHeaderMenu('collapsable')
+        }
+      }
+    }
+
+    onWindowResize(); // call on page load
+
+    window.addEventListener('resize', onWindowResize); // trigger again every time the window is resized
+
+  }, [])
+
+  // set the hamburger menu to close when clicked outside of it
+  function useOnClickOutside<T extends (HTMLDivElement | null)>(ref: React.RefObject<T>, handler: () => void) {
+    useEffect(() => {
+      const listener = (e: MouseEvent) => {
+        if (!ref.current || ref.current.contains(e.target as Node)) return;
+        handler();
+      };
+      document.addEventListener("mousedown", listener);
+      return () => document.removeEventListener("mousedown", listener);
+    }, [ref, handler]);
+  }
+  useOnClickOutside(hamburgerMenu, () => setHamburgerToggled(false))
+
+  return (
+    <div className="flex w-full h-14 py-2 px-5 text-xl font-bold items-center">
+      <p className="text-bubble">Jonathan DiCecco</p>
+      {
+        (headerMenu === 'spread-out') 
+          ? ( 
+          <div className="flex ml-auto">
+            <HeaderCategories />
+          </div>
+        ) : ( // small screens will have a hamburger button
+          <>
+            <Button 
+              className="paragraph-box rounded-full ml-auto p-2 cursor-pointer" 
+              onClick={() => setHamburgerToggled((mode) => !mode) /* flip the toggle */}
+            >
+              <GiHamburgerMenu />
+            </Button>
+            { 
+              hamburgerToggled && (
+                <div 
+                  ref={hamburgerMenu} 
+                  className="flex flex-col paragraph-box-rnd py-3 gap-y-1 absolute right-5 top-14"
+                >
+                  <HeaderCategories />
+                </div>
+              )
+            }
+          </>
+        )
+      }
+    </div>
+  )
+}
+
+export default Header
