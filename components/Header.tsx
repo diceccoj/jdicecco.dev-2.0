@@ -1,7 +1,7 @@
 "use client";
 import { screenWidthCategories } from '@/data/client';
 import { useEffect, useRef, useState } from 'react'
-import { Button } from './ClientComponents';
+import { Button, ThemeToggle } from './ClientComponents';
 import { GiHamburgerMenu } from 'react-icons/gi';
 
 
@@ -10,7 +10,7 @@ const HeaderCategories = () => (
       <p className=" text-center cursor-pointer text-bubble-purple">Work</p>
       <p className=" text-center cursor-pointer text-bubble-blue">Websites</p>
       <p className=" text-center cursor-pointer text-bubble-teal">Accomplishments</p>
-      <p className=" text-center cursor-pointer text-bubble-pink">Data Analysis</p>
+      <p className=" text-center cursor-pointer text-bubble-pink">ML / Data Analysis</p>
       <p className=" text-center cursor-pointer text-bubble-indigo">Games</p>
   </>
 )
@@ -26,7 +26,7 @@ const Header = () => {
   useEffect(() => {
     const onWindowResize = () => {
       if (window && window.innerWidth > 0) {
-        if (window.innerWidth > screenWidthCategories.md) {
+        if (window.innerWidth > screenWidthCategories.lg) {
           setHeaderMenu('spread-out')
         } else {
           setHeaderMenu('collapsable')
@@ -54,7 +54,7 @@ const Header = () => {
   useOnClickOutside(hamburgerMenu, () => setHamburgerToggled(false))
 
   return (
-    <div className="flex w-full h-14 py-2 px-5 text-xl font-bold items-center">
+    <div className="flex w-full h-14 py-2 px-5 text-xl font-bold items-center sticky top-0 left-0 gap-x-1">
       <p className="text-bubble">Jonathan DiCecco</p>
       {
         (headerMenu === 'spread-out') 
@@ -83,6 +83,7 @@ const Header = () => {
           </>
         )
       }
+      <ThemeToggle />
     </div>
   )
 }

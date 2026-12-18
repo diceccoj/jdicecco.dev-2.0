@@ -10,12 +10,27 @@
   --foreground: #ededed;
 }
 
+
+h1 {
+  @apply text-3xl font-bold
+}
+
+h2 {
+  @apply text-xl font-bold
+}
+
+h3 {
+  @apply text-lg
+}
+
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  /* Make sure to update the theme map in data/theme.ts */
   --color-theme-purple: var(--color-violet-500);
   --color-theme-purple-alt: var(--color-violet-600);
 
@@ -25,11 +40,14 @@
   --color-theme-blue: var(--color-sky-500);
   --color-theme-blue-alt: var(--color-sky-600);
 
-  --color-theme-teal: var(--color-);
+  --color-theme-teal: var(--color-teal-500);
   --color-theme-teal-alt: var(--color-teal-600);
 
   --color-theme-pink: var(--color-pink-500);
   --color-theme-pink-alt: var(--color-pink-600);
+
+  --color-theme-gray: var(--color-gray-400);
+  --color-theme-gray-alt: var(--color-gray-500);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -38,36 +56,55 @@
 
 
 .paragraph-box {
-  @apply bg-gray-300 dark:bg-gray-500; 
+  @apply bg-theme-gray dark:bg-theme-gray-alt text-white; 
 }
 
 .paragraph-box-rnd {
-  @apply bg-gray-300 dark:bg-gray-500 p-2 rounded-lg;
+  @apply bg-theme-gray dark:bg-theme-gray-alt p-2 rounded-lg text-white;
 }
 
 
+.title-box {
+  @apply mx-auto m-1 inline font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-slate-600 bg-slate-300 font-bold text-5xl! p-2
+}
+
+
+
+
+
 .text-bubble { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-slate-600 bg-slate-300;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-slate-600 bg-slate-300;
 }
 
 
 
 .text-bubble-indigo { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-theme-indigo-alt bg-theme-indigo;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center text-white rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-theme-indigo-alt bg-theme-indigo;
 }
 
 .text-bubble-blue { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-theme-blue-alt bg-theme-blue;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center text-white rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-theme-blue-alt bg-theme-blue;
 }
 
 .text-bubble-teal { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-theme-teal-alt bg-theme-teal;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center text-white rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-theme-teal-alt bg-theme-teal;
 }
 
 .text-bubble-pink { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-theme-pink-alt bg-theme-pink;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center text-white rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-theme-pink-alt bg-theme-pink;
 }
 
 .text-bubble-purple { /*Small text bg that gains opacity and scale on hover (Mainly used for navbar elements)*/
-  @apply m-1 inline mx-3.5 font-bold text-xl text-center rounded-xl px-2  hover:shadow-xl hover:scale-105 transition-all dark:bg-theme-purple-alt bg-theme-purple;
+  @apply m-1 inline mx-3.5 font-bold text-xl text-center text-white rounded-xl px-2  hover:shadow-xl   transition-all dark:bg-theme-purple-alt bg-theme-purple;
+}
+
+
+/* Any classes with folding logic depending on screen sizes */
+
+.folding-flex-box { /* a flex box that becomes a flex col (vertical layout) if the screen is too small */
+  @apply flex flex-col lg:flex-row
+}
+
+.folding-columns {
+  @apply lg:columns-2 
 }
