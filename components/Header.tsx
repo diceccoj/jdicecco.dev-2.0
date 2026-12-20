@@ -9,9 +9,9 @@ const HeaderCategories = () => (
   <>
       <p className=" text-center cursor-pointer text-bubble-purple">Work</p>
       <p className=" text-center cursor-pointer text-bubble-blue">Websites</p>
-      <p className=" text-center cursor-pointer text-bubble-teal">Accomplishments</p>
       <p className=" text-center cursor-pointer text-bubble-pink">ML / Data Analysis</p>
       <p className=" text-center cursor-pointer text-bubble-indigo">Games</p>
+      <p className=" text-center cursor-pointer text-bubble-teal">Volunteering</p>
   </>
 )
 

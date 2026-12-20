@@ -1,6 +1,9 @@
+import { Skill } from '@/data/component-data/skills';
 import { bgThemeMap, borderThemeMap, ThemeColor } from "@/data/theme";
 import Image from "next/image";
 import { DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
+import { StyledBtn } from './ClientComponents';
+import { TbExternalLink } from 'react-icons/tb';
 
 
 
@@ -22,7 +25,7 @@ export const ThemedDiv = ({color='gray', className='', ...baseProps}: ThemedDivP
 
 
 // a special kind of themed div with set properties for a title, desciption, thumnail, and other properties
-interface DetailedDivProps {
+export interface DetailedDivProps {
   color?: ThemeColor;
   className?: string;
   title?: string;
@@ -30,10 +33,17 @@ interface DetailedDivProps {
   description?: string | string[];  // string arrays should be represented as bullet points
   logo?: string; // displayed in top-left corner
   thumbnail?: string; // path in public directory
-  skills?: ({src?: string | ReactNode, label: string})[];  // pass either a list of icons from react-icons or links to images in the public directory
+  skills?: Skill[];  // pass either a list of icons from react-icons or links to images in the public directory
+  pageLink?: string; // link to corresponding page
+  pageLinkText?: string; // button text
+  pageLinkColor?: ThemeColor;
+  pageLinkIcon?: ReactNode;
 }
 
-export const DetailedDiv = ({color='gray', className="", title, subtitle, description="", logo, thumbnail, skills}: DetailedDivProps) => {
+const defaultPageLinkIcon = <TbExternalLink />
+
+export const DetailedDiv = ({ color='gray', className="", title, subtitle, description="", logo, thumbnail, skills, 
+                              pageLink, pageLinkText="Learn More", pageLinkColor='gray', pageLinkIcon=defaultPageLinkIcon, }: DetailedDivProps) => {
 
 
 
@@ -42,7 +52,7 @@ export const DetailedDiv = ({color='gray', className="", title, subtitle, descri
       color={color}
       className={`${className} flex flex-col gap-x-2 `}
     >
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col my-1">
         { title && (
           <div className="w-full h-10 flex items-center gap-x-2">
             { logo && (
@@ -57,7 +67,7 @@ export const DetailedDiv = ({color='gray', className="", title, subtitle, descri
             <h1>{title}</h1>
           </div>
         ) }
-        { subtitle && <h2>{title}</h2> }
+        { subtitle && <h2 className='my-1'>{title}</h2> }
         { // either a set of bullet points (string array) or just a bulk paragraph
           (typeof(description) === 'string')
           ? description
@@ -65,6 +75,13 @@ export const DetailedDiv = ({color='gray', className="", title, subtitle, descri
             <ul className="list-outside">
               {description.map((point, idx) => <li key={idx}>{point}</li>)}
             </ul>
+          )
+        }
+        {
+          pageLink && (
+            <StyledBtn icon={pageLinkIcon} onClick={pageLink} className='ml-auto'>
+              {pageLinkText}
+            </StyledBtn>
           )
         }
         { thumbnail && (
@@ -82,11 +99,13 @@ export const DetailedDiv = ({color='gray', className="", title, subtitle, descri
           <div className="flex mt-2 gap-y-1 justify-center ">
             {
               skills.map((sk, idx) => (
-                <div key={idx} className="text-bubble text-sm! items-center flex! gap-x-1 h-5 p-0.5 rounded-lg!">
+                <div key={idx} className="text-bubble text-foreground text-sm! items-center flex! gap-x-1 h-5 p-0.5 rounded-lg!">
                   { /* either display the image of the link provided or simply display the react icon */
                     (typeof(sk.src) === 'string')
                     ? <Image src={sk.src} width={30} height='30' alt="" className="h-full w-auto aspect-auto" />
-                    : sk.src
+                    : (typeof(sk.src) === 'function')
+                    ? sk.src({})  // react icon function
+                    : sk.src  // react icon component object
                   }
                   <p>{sk.label.toUpperCase()}</p>
                 </div>
