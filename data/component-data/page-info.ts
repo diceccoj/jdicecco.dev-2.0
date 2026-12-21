@@ -32,7 +32,7 @@ export interface Media {
 
 
 
-export const projects: Record<string, Page> = {
+export const pageInfo: Record<string, Page> = {
 
 
   'geckode': {
@@ -41,10 +41,11 @@ export const projects: Record<string, Page> = {
     longDescription: `This was my capstone project that I've done in a group. In the span of two semesters, we
                       made a block-coding website for users to create projects and learn how to code. This was built with a 
                       custom physics engine built using Phaser, and a live collaboration feature with a Y.js websocket.`,
-    thumbnail: '/pages/geckode/geckode-lizard.png',
+    logo: '/pages/geckode/geckode-lizard.png',
+    thumbnail: '/pages/geckode/0.png',
     frontpageDivColor: 'teal',
     skills: [
-      nextJSSkill, djangoSkill, typescriptSkill
+      nextJSSkill, djangoSkill, typescriptSkill, collaborationSkill, teamworkSkill,
     ],
     pageDetails: [
       {
@@ -60,7 +61,7 @@ export const projects: Record<string, Page> = {
       {
         title: "Accomplishments",
         description: [
-          `We were able to make an interactive and educational tool to hellp children learn how to code`,
+          `We were able to make an interactive and educational tool to help children learn how to code`,
           `This was a fairly large project with a group, with strict deadlines and documentation that we completed on time`,
           `Our project fixed issues that were present in existing block-coding tools that give it a distinct set of features`,
           `Allowed users to create fun and interactive games and be able to share it using our platform`
@@ -124,7 +125,7 @@ export const projects: Record<string, Page> = {
     title: 'Initial Startpage',
     shortDescription: "A small custom start page for your browser with custom styling. Made using HTML, Javascript and CSS",
     longDescription: `Initial is a startpage I made to use on your browser. I found that each extension or website I found was missing something or had something that bothered me, so after I made my first website, I decided to use what I learned to make a startpage myself`,
-    thumbnail: '/pages/initial/initial.png',
+    logo: '/pages/initial/initial.png',
     frontpageDivColor: 'blue',
     skills: [
       htmlSkill, cssSkill, javascriptSkill
@@ -226,7 +227,7 @@ export const projects: Record<string, Page> = {
     thumbnail: '/pages/diabetes_game/1.png',
     frontpageDivColor: 'pink',
     skills: [
-      cSharpSkill, unitySkill
+      cSharpSkill, unitySkill, collaborationSkill,
     ],
     pageDetails: [
       {
@@ -314,7 +315,7 @@ export const projects: Record<string, Page> = {
     thumbnail: '/pages/deltahacksxi/0.png',
     frontpageDivColor: 'indigo',
     skills: [
-      pythonSkill, reactSkill, streamlitSkill,
+      pythonSkill, reactSkill, streamlitSkill, collaborationSkill, teamworkSkill,
     ],
     pageDetails: [
       {
@@ -374,9 +375,9 @@ export const projects: Record<string, Page> = {
                       to create a game within 24h which has two players face off to deploy troops to attack the other player's 
                       tower. But in order to place troops, you have to do a certain exercise!`,
     thumbnail: '/pages/deltahacksxii/deltahacksxii.png',
-    frontpageDivColor: 'pink',
+    frontpageDivColor: 'blue',
     skills: [
-      godotSkill, pythonSkill, mediapipeSkill,
+      godotSkill, pythonSkill, mediapipeSkill, teamworkSkill, collaborationSkill,
     ],
     pageDetails: [
       {
@@ -418,8 +419,8 @@ export const projects: Record<string, Page> = {
 
 
   'mindmender-ai': {
-    title: 'GDSC Hackathon (Finalist) - Mindmender AI',
-    shortDescription: `A temporary service to recommend resources for users during a mental health crisis.`,
+    title: 'GDSC Hackathon - Mindmender AI',
+    shortDescription: `Details of my group's hackathon project which led us to a placement as a finalist! A temporary service to recommend resources for users during a mental health crisis.`,
     longDescription: `This page goes over my first experience at a Hackathon, in which my group placed as finalists in our category, 
                       which was to use some of Google's technologies to make an app that supports those with mental health needs. 
                       This was certainly an interesting experience as we had to make such a complicated project in a short amount 
@@ -428,7 +429,7 @@ export const projects: Record<string, Page> = {
     thumbnail: '/pages/mindmender_ai/1.png',
     frontpageDivColor: 'blue',
     skills: [
-      pythonSkill, openAiSkill, firebaseSkill, streamlitSkill,
+      pythonSkill, openAiSkill, firebaseSkill, streamlitSkill, teamworkSkill, collaborationSkill,
     ],
     pageDetails: [
       {
@@ -492,9 +493,9 @@ export const projects: Record<string, Page> = {
     longDescription: `This is a project I did for a class which used flight data from the U.S. Bureau of Transportation, matched with the 
                       corresponding weather information from the National Centers for Environmental Information to predict the delay of flights.`,
     logo: '/pages/flight_data_ml/python_ml.png',
-    frontpageDivColor: 'purple',
+    frontpageDivColor: 'pink',
     skills: [
-      pythonSkill,
+      pythonSkill, collaborationSkill,
     ],
     pageDetails: [
       {

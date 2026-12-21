@@ -1,21 +1,46 @@
 "use client";
+
 import { screenWidthCategories } from '@/data/client';
 import { useEffect, useRef, useState } from 'react'
 import { Button, ThemeToggle } from './ClientComponents';
 import { GiHamburgerMenu } from 'react-icons/gi';
+import { useRouter } from 'next/navigation';
 
 
-const HeaderCategories = () => (
-  <>
-      <p className=" text-center cursor-pointer text-bubble-purple">Work</p>
-      <p className=" text-center cursor-pointer text-bubble-blue">Websites</p>
-      <p className=" text-center cursor-pointer text-bubble-pink">ML / Data Analysis</p>
-      <p className=" text-center cursor-pointer text-bubble-indigo">Games</p>
-      <p className=" text-center cursor-pointer text-bubble-teal">Volunteering</p>
-  </>
-)
+const HeaderCategories = () => {
+
+  const router = useRouter();
+
+  //scroll to element with specified id (used over refs because implementation was easier in this case)
+  // each major category will have the specified id passed
+  async function scrollToElement(id: string) {
+
+    router.push("/");  // ensure user is on front page
+
+    const element = document.getElementById(id);
+
+    if (element != null) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }
+  
+  return (
+    <>
+        <p className=" text-center shadow-md cursor-pointer text-bubble-purple" onClick={() => scrollToElement('work')} >Work</p>
+        <p className=" text-center shadow-md cursor-pointer text-bubble-blue" onClick={() => scrollToElement('websites')}>Websites</p>
+        <p className=" text-center shadow-md cursor-pointer text-bubble-pink" onClick={() => scrollToElement('ml-dataanalysis')}>ML / Data Analysis</p>
+        <p className=" text-center shadow-md cursor-pointer text-bubble-indigo" onClick={() => scrollToElement('games')}>Games</p>
+        <p className=" text-center shadow-md cursor-pointer text-bubble-teal" onClick={() => scrollToElement('volunteering')}>Volunteering</p>
+    </>
+  );
+}
 
 const Header = () => {
+
+  const router = useRouter();
 
   const [hamburgerToggled, setHamburgerToggled] = useState(false);
   const hamburgerMenu = useRef<HTMLDivElement>(null);  // the actual menu that appears when clicking the hamburger menu
@@ -54,18 +79,18 @@ const Header = () => {
   useOnClickOutside(hamburgerMenu, () => setHamburgerToggled(false))
 
   return (
-    <div className="flex w-full h-14 py-2 px-5 text-xl font-bold items-center sticky top-0 left-0 gap-x-1">
-      <p className="text-bubble">Jonathan DiCecco</p>
+    <div className="flex w-full h-14 py-2 px-5 text-xl font-bold items-center sticky top-0 left-0 gap-x-1 z-10">
+      <p className="text-bubble cursor-pointer" onClick={() => {router.push("/")}}>Jonathan DiCecco</p>
       {
         (headerMenu === 'spread-out') 
           ? ( 
-          <div className="flex ml-auto">
+          <div className="flex ml-auto paragraph-box rounded-full ">
             <HeaderCategories />
           </div>
         ) : ( // small screens will have a hamburger button
           <>
             <Button 
-              className="paragraph-box rounded-full ml-auto p-2 cursor-pointer" 
+              className="paragraph-box  rounded-full ml-auto p-2 cursor-pointer" 
               onClick={() => setHamburgerToggled((mode) => !mode) /* flip the toggle */}
             >
               <GiHamburgerMenu />

@@ -1,8 +1,9 @@
 import RevealOnScroll, { StyledBtn } from '@/components/ClientComponents';
 import { DetailedDiv, DetailedDivProps } from '@/components/ThemedBoxes';
+import { pageInfo } from '@/data/component-data/page-info';
 import { workEntries } from '@/data/component-data/work-info';
 import Image from 'next/image';
-import { FaGithub, FaLinkedin, FaPython } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { IoMdDocument } from 'react-icons/io';
 
 const TopGraphic = () => {
@@ -49,10 +50,12 @@ interface CDProps {
   className?: string;
   cardData: DetailedDivProps[];
 }
-const CardDisplay = ({ groupKey, title, className = 'columns-2', cardData }: CDProps) => {
+const CardDisplay = ({ groupKey, title, className = 'lg:columns-2', cardData }: CDProps) => {
   return (
     <>
-      <h1 className='mx-auto text-bubble font-bold text-5xl! p-2'>{title}</h1>
+      <RevealOnScroll className='mt-30'>
+        <h1 id={groupKey} className='mx-auto text-bubble font-bold text-5xl! p-2'>{title}</h1>
+      </RevealOnScroll>
       <RevealOnScroll className={`w-full gap-x-2 ${className}`}>
         { // map the card data into detailed div components
           cardData && cardData.map((cd, idx) => (
@@ -66,13 +69,42 @@ const CardDisplay = ({ groupKey, title, className = 'columns-2', cardData }: CDP
 
 const MainPage = () => {
 
-  // each category may need to cap the number of entries on the front page, thsi can be done here
-  const workData = workEntries.slice(0, 5);
+  // takes the page details objects and extracts the frontpage-relevant information
+  const extractLandingPageFromPageDetails = (key: string): DetailedDivProps => {
+    const page = pageInfo[key];
+
+    const frontPageProps: DetailedDivProps = {
+      color: page.frontpageDivColor,
+      className: '',
+      title: page.title,
+      description: page.shortDescription,
+      logo: page.logo,
+      thumbnail: page.thumbnail,
+      skills: page.skills,
+      pageLink: `/${key}`,
+      pageLinkColor: (page.frontpageDivColor !== 'gray') ? 'gray' : 'teal',
+    };
+
+    return frontPageProps;
+  }
+
+  // using page keys to grab information from the page info dictionary
+  const websites = ['geckode', 'art-portfolio', 'initial-startpage'].map(extractLandingPageFromPageDetails);
+
+  const ml = ['mindmender-ai', 'deltahacksxi', 'flight-data-ml'].map(extractLandingPageFromPageDetails);
+
+  const games = ['cells-at-war', 'deltahacksxii', 'tier-it', 'tetris'].map(extractLandingPageFromPageDetails);
+
+  const volunteering = ['computer-science-society', 'ontario-universities-fair'].map(extractLandingPageFromPageDetails);
 
   return (
     <>
       <TopGraphic />
-      <CardDisplay groupKey='work' title='Work Experience' className='columns-2' cardData={workData} />
+      <CardDisplay groupKey='work' title='Work Experience'  cardData={workEntries} />
+      <CardDisplay groupKey='websites' title='Websites'  cardData={websites} />
+      <CardDisplay groupKey='ml-dataanalysis' title='ML / Data Analysis'  cardData={ml} />
+      <CardDisplay groupKey='games' title='Games'  cardData={games} />
+      <CardDisplay groupKey='volunteering' title='Volunteering'  cardData={volunteering} />
     </>
   );
 };

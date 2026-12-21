@@ -1,5 +1,5 @@
 import { DetailedDivProps } from '@/components/ThemedBoxes';
-import { cherwellSkill, cSharpSkill, excelSkill, flaskSkill, nextJSSkill, powerAutomateSkill, powerBISkill, pythonSkill, sqlSkill, unitySkill, vbaSkill } from './skills';
+import { cherwellSkill, cSharpSkill, excelSkill, flaskSkill, nextJSSkill, powerAutomateSkill, powerBISkill, pythonSkill, reactSkill, sqlSkill, unitySkill, vbaSkill } from './skills';
 
 
 export interface WorkInfo extends DetailedDivProps { };
@@ -17,7 +17,7 @@ export const workEntries: WorkInfo[] = [
       "Led meetings with younger software developers where I taught them important concepts and ideas for a full-stack web application to ensure the upmost quality of the tools when published"
     ],
     skills: [
-      nextJSSkill, flaskSkill, excelSkill,
+      nextJSSkill, flaskSkill, pythonSkill, reactSkill, excelSkill,
     ],
   },
   {
@@ -54,6 +54,7 @@ export const workEntries: WorkInfo[] = [
     subtitle: "George Brown College",
     logo: "/work/george_brown.png",
     color: 'pink',
+    pageLink: '/cells-at-war',
     description: [
       "Created an educational game in Unity and C# by implementing assets and code",
       "Developed user interface, and incorporated additional features to allow for informative/engaging game play",

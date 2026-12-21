@@ -54,34 +54,36 @@ export const DetailedDiv = ({ color='gray', className="", title, subtitle, descr
     >
       <div className="flex flex-1 flex-col my-1">
         { title && (
-          <div className="w-full h-10 flex items-center gap-x-2">
-            { logo && (
-              <Image
-                src={logo}
-                alt="Logo"
-                height={100}
-                width={100}
-                className="h-full w-auto rounded-xs"
-              />
-            ) }
-            <h1>{title}</h1>
+          <div className="w-full my-2  folding-flex-box  gap-x-2">
+            <div className='w-full flex  my-1 gap-x-2'>
+              { logo && (
+                <Image
+                  src={logo}
+                  alt="Logo"
+                  height={100}
+                  width={100}
+                  className="h-full max-h-10 w-auto rounded-xs my-auto"
+                />
+              ) }
+              <h1>{title}</h1>
+            </div>
+            {
+              pageLink && (
+                <StyledBtn icon={pageLinkIcon} onClick={pageLink} className='lg:ml-auto w-full lg:w-50 lg:my-auto '>
+                  {pageLinkText}
+                </StyledBtn>
+              )
+            }
           </div>
         ) }
-        { subtitle && <h2 className='my-1'>{title}</h2> }
+        { subtitle && <h2 className='my-2'>{title}</h2> }
         { // either a set of bullet points (string array) or just a bulk paragraph
           (typeof(description) === 'string')
           ? description
           : (
-            <ul className="list-outside">
-              {description.map((point, idx) => <li key={idx}>{point}</li>)}
+            <ul className="list-inside list-disc">
+              {description.map((point, idx) => <li className='mb-1' key={idx}>{point}</li>)}
             </ul>
-          )
-        }
-        {
-          pageLink && (
-            <StyledBtn icon={pageLinkIcon} onClick={pageLink} className='ml-auto'>
-              {pageLinkText}
-            </StyledBtn>
           )
         }
         { thumbnail && (
@@ -90,15 +92,15 @@ export const DetailedDiv = ({ color='gray', className="", title, subtitle, descr
               height={1000}
               width={1000}
               alt={"Picture"}
-              className="aspect-auto w-full rounded-sm"
+              className="aspect-auto w-full rounded-sm my-2"
             />
           ) 
         }
       </div>
       { skills && (
-          <div className="flex mt-2 gap-y-1 justify-center ">
+          <div className="flex flex-wrap mt-2 gap-y-1 justify-center ">
             {
-              skills.map((sk, idx) => (
+              skills.slice(0, 4).map((sk, idx) => (   // only show the first four skills on frontpage
                 <div key={idx} className="text-bubble text-foreground text-sm! items-center flex! gap-x-1 h-5 p-0.5 rounded-lg!">
                   { /* either display the image of the link provided or simply display the react icon */
                     (typeof(sk.src) === 'string')
