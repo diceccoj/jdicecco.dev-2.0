@@ -35,7 +35,7 @@ const TopGraphic = () => {
           >
             LinkedIn
           </StyledBtn>
-          <StyledBtn color='indigo' className='flex-1' icon={<IoMdDocument />} onClick={'/resume.pdf'}>
+          <StyledBtn color='indigo' className='flex-1' icon={<IoMdDocument />} onClick={'./resume.pdf'}>
             Resume
           </StyledBtn>
         </div>
