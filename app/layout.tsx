@@ -16,6 +16,10 @@ const monotype = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+export const metadata: Metadata = {
+  title: 'jdicecco.dev', // sets the browser tab label
+};
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

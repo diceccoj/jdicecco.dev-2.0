@@ -7,13 +7,19 @@ import { GiHamburgerMenu } from 'react-icons/gi';
 import { useRouter } from 'next/navigation';
 
 
-const HeaderCategories = () => {
+interface HCProps {
+  onBtnClick?: () => void;   // function that runs when any category button is clicked
+}
+
+const HeaderCategories = ({onBtnClick}: HCProps) => {
 
   const router = useRouter();
 
   // scroll to element with specified id (used over refs because implementation was easier in this case)
   // each major category will have the specified id passed
   async function scrollToElement(id: string) {
+
+    if (onBtnClick) onBtnClick();
 
     await router.push("/");  // ensure user is on front page
     setTimeout(() => {
@@ -66,6 +72,12 @@ const Header = () => {
 
   }, [])
 
+
+  // force the toggle to close if on mobile
+  const onHeaderBtnClick = () => {
+    setHamburgerToggled(false);
+  }
+
   // set the hamburger menu to close when clicked outside of it
   function useOnClickOutside<T extends (HTMLDivElement | null)>(ref: React.RefObject<T>, handler: () => void) {
     useEffect(() => {
@@ -86,7 +98,7 @@ const Header = () => {
         (headerMenu === 'spread-out') 
           ? ( 
           <div className="flex ml-auto paragraph-box rounded-full ">
-            <HeaderCategories />
+            <HeaderCategories onBtnClick={onHeaderBtnClick} />
           </div>
         ) : ( // small screens will have a hamburger button
           <>
@@ -102,7 +114,7 @@ const Header = () => {
                   ref={hamburgerMenu} 
                   className="flex flex-col paragraph-box-rnd py-3 gap-y-1 absolute right-5 top-14"
                 >
-                  <HeaderCategories />
+                  <HeaderCategories  onBtnClick={onHeaderBtnClick} />
                 </div>
               )
             }
