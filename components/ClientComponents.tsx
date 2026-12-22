@@ -5,6 +5,7 @@ import { FaSun } from "react-icons/fa";
 import { FaMoon } from "react-icons/fa6";
 import { bgThemeMap, borderThemeMap, ThemeColor } from "@/data/theme";
 import { useRouter } from "next/navigation";
+import { IoMdDocument } from 'react-icons/io';
 
 
 
@@ -123,3 +124,15 @@ export const StyledBtn = ({ color='gray', icon, className, children, onClick, ..
     </button>
   );
 }
+
+// the resume button needs the window object to properly route to the pdf, which requires client-side rendering
+export const ResumeBtn = () => (
+  <StyledBtn 
+    color='indigo' 
+    className='flex-1' 
+    icon={<IoMdDocument />} 
+    onClick={() => window.location.assign("/resume.pdf")}
+  >
+    Resume
+  </StyledBtn>
+);

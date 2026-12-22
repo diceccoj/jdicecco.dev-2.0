@@ -1,4 +1,4 @@
-import RevealOnScroll, { StyledBtn } from '@/components/ClientComponents';
+import RevealOnScroll, { ResumeBtn, StyledBtn } from '@/components/ClientComponents';
 import { DetailedDiv, DetailedDivProps } from '@/components/ThemedBoxes';
 import { pageInfo } from '@/data/component-data/page-info';
 import { workEntries } from '@/data/component-data/work-info';
@@ -35,9 +35,7 @@ const TopGraphic = () => {
           >
             LinkedIn
           </StyledBtn>
-          <StyledBtn color='indigo' className='flex-1' icon={<IoMdDocument />} onClick={'./resume.pdf'}>
-            Resume
-          </StyledBtn>
+          <ResumeBtn />
         </div>
       </div>
     </RevealOnScroll>
