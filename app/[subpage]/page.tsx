@@ -18,7 +18,7 @@ const ParamWrapperBody = () => {
   const pageKey = (subpage as string) ?? "";
   const page = pageInfo[pageKey] ?? null;
 
-  useEffect(() => console.log(page), [])
+  
 
   return (
     (page)

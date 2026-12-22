@@ -71,8 +71,8 @@ export const pageInfo: Record<string, Page> = {
     ],
     media: [
       { src: "/pages/geckode/demo.mp4", description: `A demo video that shows all the site's most impresive features`, isVideo: true },
-      { src: "/pages/geckode/1.jpg", description: `Our poster at the capstone fair for Geckode` },
-      { src: "/pages/geckode/2.jpg", description: `A live example of Geckode's live collaboration at work.` },
+      { src: "/pages/geckode/1.jpeg", description: `Our poster at the capstone fair for Geckode` },
+      { src: "/pages/geckode/2.jpeg", description: `A live example of Geckode's live collaboration at work.` },
     ],
     importantLinks: [
       { src: websiteSource, link: "https://geckode.ca/playground-editor" },
@@ -391,6 +391,13 @@ export const pageInfo: Record<string, Page> = {
         color: 'pink',
       },
       {
+        title: "Next Steps",
+        description: `With the strict time limit, there were a few bug fixes and quality-of-life improvements that could not 
+                      be implemented in time. Such as being able to detect both players with one camera, or fleshing out some 
+                      troop animations, something that the group aims to fix in the future.`,
+        color: 'gray',
+      },
+      {
         title: "Accomplishments",
         description: [
           `Made a fun, interactive game that incorporates an AI model as an actual feature rather than a crutch`,
@@ -399,13 +406,6 @@ export const pageInfo: Record<string, Page> = {
           `We used a UDP server to make a "bridge" between Python and GDScript to make effective cross-language scripting`
         ],
         color: 'indigo',
-      },
-      {
-        title: "Next Steps",
-        description: `With the strict time limit, there were a few bug fixes and quality-of-life improvements that could not 
-                      be implemented in time. Such as being able to detect both players with one camera, or fleshing out some 
-                      troop animations, something that the group aims to fix in the future.`,
-        color: 'gray',
       },
     ],
     media: [
@@ -476,9 +476,9 @@ export const pageInfo: Record<string, Page> = {
       { src: '/pages/mindmender_ai/2.png', description: 'This is the login section which asks you to register, log in, or create a new password if you forgot it.' },
       { src: '/pages/mindmender_ai/3.png', description: 'The main menu after you log in. You can either sign out or delete your account.' },
       { src: '/pages/mindmender_ai/4.png', description: 'A simple chat with MindMenderAI, where it asks you to unwind somewhere before suggesting places via Google Maps.' },
-      { src: '/pages/mindmender_ai/5.png', description: "Us working hard (unfortunately I'm facing away from the camera)" },
-      { src: '/pages/mindmender_ai/6.png', description: "My team's badges for the event. My team was hard at work for the whole event and I highly recommend you look at their portfolios." },
-      { src: '/pages/mindmender_ai/7.png', description: "The event announcing us as a runner up! I'm proud at how far my team has come." },
+      { src: '/pages/mindmender_ai/5.jpeg', description: "Us working hard (unfortunately I'm facing away from the camera)" },
+      { src: '/pages/mindmender_ai/6.jpeg', description: "My team's badges for the event. My team was hard at work for the whole event and I highly recommend you look at their portfolios." },
+      { src: '/pages/mindmender_ai/7.jpeg', description: "The event announcing us as a runner up! I'm proud at how far my team has come." },
     ],
     importantLinks: [
       { src: githubSource, link: "https://github.com/diceccoj/gdsc-2024" },
@@ -507,6 +507,13 @@ export const pageInfo: Record<string, Page> = {
         color: 'teal',
       },
       {
+        title: "Next Steps",
+        description: `The next step would be primarily optimizing the model further as it is far from perfect. The mean squared error is still relatively high.
+                      Through our list pf experiments we know Catboost is the best on average, so any further experiments would primarily focus on that model. 
+                      XGBoost is another model that performed quite well. Considering both of these models are gradient-boosting algorithms, it may be a topic worth exploring more.`,
+        color: 'gray',
+      },
+      {
         title: "Accomplishments",
         description: [
           `We used Pandas, and Numpy to consolidate data from the NCEI, data mined using their provided API`,
@@ -514,14 +521,7 @@ export const pageInfo: Record<string, Page> = {
           `We ran the data through 35 different experiments, optimizing by tuning model hyperparametres and data exclusions to test correlation`,
           `Through these methods, we optimzied our model by 20-30% compared to our original experiment.`,
         ],
-        color: 'teal',
-      },
-      {
-        title: "Next Steps",
-        description: `The next step would be primarily optimizing the model further as it is far from perfect. The mean squared error is still relatively high.
-                      Through our list pf experiments we know Catboost is the best on average, so any further experiments would primarily focus on that model. 
-                      XGBoost is another model that performed quite well. Considering both of these models are gradient-boosting algorithms, it may be a topic worth exploring more.`,
-        color: 'gray',
+        color: 'indigo',
       },
     ],
     media: [
@@ -602,15 +602,6 @@ export const pageInfo: Record<string, Page> = {
         color: 'blue',
       },
       {
-        title: "What did I do?",
-        description: [
-          `Approached students and asked what they were insterested in and why`,
-          `Educated people about McMaster, admission requirements and gave advice about how to approach supplementary exams`,
-          `Told people about the McMaster Computer Science program, what you learn, and how they can design their curriculum down the road.`
-        ],
-        color: 'indigo',
-      },
-      {
         title: "What did I learn?",
         description: [
           `Many of the students' thought processes, their worries and how it influences their decisions`,
@@ -618,6 +609,15 @@ export const pageInfo: Record<string, Page> = {
           `Learned more about McMaster and the services they provide from other volunteers.`,
         ],
         color: 'teal',
+      },
+      {
+        title: "What did I do?",
+        description: [
+          `Approached students and asked what they were insterested in and why`,
+          `Educated people about McMaster, admission requirements and gave advice about how to approach supplementary exams`,
+          `Told people about the McMaster Computer Science program, what you learn, and how they can design their curriculum down the road.`
+        ],
+        color: 'indigo',
       },
     ],
   },

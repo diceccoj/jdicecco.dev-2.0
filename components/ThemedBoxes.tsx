@@ -54,7 +54,7 @@ export const DetailedDiv = ({ color='gray', className="", title, subtitle, descr
     >
       <div className="flex flex-1 flex-col my-1">
         { title && (
-          <div className="w-full my-2  folding-flex-box  gap-x-2">
+          <div className="w-full mb-2  folding-flex-box  gap-x-2">
             <div className='w-full flex  my-1 gap-x-2'>
               { logo && (
                 <Image

@@ -18,7 +18,7 @@ const SubPage = ({ page }: SubPageProps) => {
       <RevealOnScroll>
         <h1 className='title-box w-min'>{page.title}</h1>
         { page.skills && (
-            <div className="w-full flex flex-wrap mt-2 gap-y-1 justify-center ">
+            <div className="w-full flex flex-wrap mt-5 gap-y-1 justify-center ">
               {
                 page.skills.slice(0, 4).map((sk, idx) => (   // only show the first four skills on frontpage
                   <div key={idx} className="text-bubble text-foreground items-center flex! gap-x-1 h-5 rounded-lg!">
@@ -37,7 +37,7 @@ const SubPage = ({ page }: SubPageProps) => {
           )
         }
       </RevealOnScroll>
-      <RevealOnScroll className='folding-flex-box gap-x-10 items-center px-7'>
+      <RevealOnScroll className='folding-flex-box gap-x-10 gap-y-3 items-center px-7'>
         { 
           page.thumbnail &&
             <Image
@@ -45,14 +45,14 @@ const SubPage = ({ page }: SubPageProps) => {
               alt='Thumbnail'
               height={500}
               width={500}
-              className='h-56 w-auto paragraph-box p-2 rounded-md'
+              className='max-h-56 w-auto paragraph-box p-2 rounded-md'
             />
         }
         <p className='paragraph-box-rnd h-min font-bold'>
           {page.longDescription}
         </p>
       </RevealOnScroll>
-      <RevealOnScroll className='w-full gap-x-2 folding-columns'>
+      <RevealOnScroll className='w-full gap-x-4 folding-columns'>
         {
           page.pageDetails?.map((pd, idx) => (
             <DetailedDiv {...pd} key={idx} className={`break-inside-avoid mb-2 ${pd.className}`} />
@@ -71,9 +71,9 @@ const SubPage = ({ page }: SubPageProps) => {
                 <div key={mIdx} className={`w-full flex flex-col gap-x-5 items-center ${(mIdx %  2 === 1) ? "lg:flex-row-reverse" : "lg:flex-row" /* every row swaps orientation */}`}>
                   {
                     (m.isVideo) ? (
-                      <video src={m.src} className='h-40 w-auto paragraph-box p-1.5 rounded-md' />
+                      <video src={m.src} controls className='max-h-64 w-auto paragraph-box p-1.5 rounded-md' />
                     ) : (
-                      <Image src={m.src} className='h-40 w-auto paragraph-box p-1.5 rounded-md' height={500} width={500} alt='Image'  />
+                      <Image src={m.src} className='max-h-64 w-auto paragraph-box p-1.5 rounded-md' height={500} width={500} alt='Image'  />
                     )
                   }
                   <p className='paragraph-box-rnd h-min mt-2 font-bold'>

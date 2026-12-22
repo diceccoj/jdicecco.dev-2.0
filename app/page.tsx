@@ -14,7 +14,7 @@ const TopGraphic = () => {
         width={300}
         height={300}
         alt={'portrait.png'}
-        className='paragraph-box rounded-full p-2'
+        className='paragraph-box rounded-full p-2 my-auto'
         loading='eager'
       />
       <div className='flex flex-col lg:max-w-200 gap-y-2'>
@@ -35,7 +35,7 @@ const TopGraphic = () => {
           >
             LinkedIn
           </StyledBtn>
-          <StyledBtn color='indigo' className='flex-1' icon={<IoMdDocument />} onClick={''}>
+          <StyledBtn color='indigo' className='flex-1' icon={<IoMdDocument />} onClick={'/resume.pdf'}>
             Resume
           </StyledBtn>
         </div>
@@ -54,7 +54,7 @@ const CardDisplay = ({ groupKey, title, className = 'lg:columns-2', cardData }: 
   return (
     <>
       <RevealOnScroll className='mt-30'>
-        <h1 id={groupKey} className='mx-auto text-bubble font-bold text-5xl! p-2'>{title}</h1>
+        <h1 id={groupKey} className='mx-auto title-box font-bold text-4xl! p-2'>{title}</h1>
       </RevealOnScroll>
       <RevealOnScroll className={`w-full gap-x-2 ${className}`}>
         { // map the card data into detailed div components

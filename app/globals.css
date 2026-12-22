@@ -57,6 +57,7 @@ h3 {
 
 .paragraph-box {
   @apply bg-theme-gray dark:bg-theme-gray-alt text-white;
+
 }
 
 .paragraph-box-rnd {
