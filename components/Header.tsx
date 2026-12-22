@@ -11,20 +11,21 @@ const HeaderCategories = () => {
 
   const router = useRouter();
 
-  //scroll to element with specified id (used over refs because implementation was easier in this case)
+  // scroll to element with specified id (used over refs because implementation was easier in this case)
   // each major category will have the specified id passed
   async function scrollToElement(id: string) {
 
-    router.push("/");  // ensure user is on front page
-
+    await router.push("/");  // ensure user is on front page
+    setTimeout(() => {
     const element = document.getElementById(id);
 
-    if (element != null) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
+      if (element != null) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, 1000);
   }
   
   return (
